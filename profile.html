@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYRO AI - Profile</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #100d1b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 18px;
+  background: #1c1530;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#8b5cf6,#ec4899);
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.username {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  margin: 28px 0;
+}
+
+.stats strong {
+  display: block;
+  font-size: 21px;
+}
+
+.bio {
+  line-height: 1.6;
+  color: #d1c8e6;
+}
+
+button {
+  background: #8b5cf6;
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.edit {
+  width: 100%;
+  margin-top: 15px;
+}
+
+h3 {
+  margin-top: 30px;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.post {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg,#31205a,#9b4de0);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #1c1530;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>VYRO AI</header>
+
+<div class="container">
+
+  <div class="profile-top">
+    <div class="avatar">V</div>
+    <div>
+      <div class="username">@vyro_user</div>
+      <p>Creator on VYRO AI</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><strong>12</strong>Posts</div>
+    <div><strong>250</strong>Followers</div>
+    <div><strong>180</strong>Following</div>
+  </div>
+
+  <div class="bio">
+    Welcome to my VYRO AI profile! 🚀
+    <br>
+    Create. Connect. Discover.
+  </div>
+  <button class="edit" onclick="editProfile()">Edit Profile</button>
+  <h3>My Posts</h3>
+  <div class="posts">
+    <div class="post">📸</div>
+    <div class="post">🎬</div>
+    <div class="post">🌍</div>
+    <div class="post">✨</div>
+    <div class="post">🚀</div>
+    <div class="post">🎨</div>
+  </div>
+
+</div>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="reels.html">Reels</a>
+  <a href="profile.html">Profile</a>
+</nav>
+
+<script>
+function editProfile(){
+  if(document.getElementById("editBox")) return;
+  var box=document.createElement("div");
+  box.id="editBox";
+  box.style.cssText="margin:12px 0;display:flex;gap:8px;";
+  box.innerHTML='<input id="newName" placeholder="New username" style="flex:1;padding:12px;border-radius:10px;border:none;font-size:1rem;"><button id="saveName" style="padding:12px 18px;border:none;border-radius:10px;background:#22c55e;color:white;font-size:1rem;">Save</button>';
+  var btn=document.querySelector(".edit");
+  btn.parentNode.insertBefore(box,btn.nextSibling);
+  document.getElementById("saveName").onclick=function(){
+    var n=document.getElementById("newName").value.trim();
+    if(n){
+      document.querySelector(".username").textContent="@"+n;
+      localStorage.setItem("vyroName",n);
+    }
+    box.remove();
+  };
+}
+var s=localStorage.getItem("vyroName");
+if(s){document.querySelector(".username").textContent="@"+s;}
+</script>
+
+</body>
+</html>

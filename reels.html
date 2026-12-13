@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRO AI - Reels</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#000;color:#fff}
+#feed{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory}
+.reel{position:relative;height:100vh;scroll-snap-align:start;display:flex;justify-content:center;background:#000}
+.reel video{height:100%;width:100%;object-fit:cover}
+.info{position:absolute;bottom:90px;left:16px;text-shadow:0 0 6px #000}
+.actions{position:absolute;right:14px;bottom:110px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.actions button{background:none;border:none;font-size:2rem;color:#fff}
+.actions span{font-size:.85rem;margin-top:-14px}
+.add{position:fixed;top:12px;right:12px;z-index:5;background:#7c3aed;color:#fff;border:none;border-radius:20px;padding:10px 16px;font-size:1rem}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;justify-content:space-around;padding:14px 0;z-index:5}
+nav a{color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+
+<button class="add" onclick="document.getElementById('pick').click()">＋ Add video</button>
+<input id="pick" type="file" accept="video/*" style="display:none">
+
+<div id="feed"></div>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="reels.html">Reels</a>
+  <a href="profile.html">Profile</a>
+</nav>
+
+<script>
+var reels=[
+  {src:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",user:"vyro_creator",cap:"Flower bloom 🌸"},
+  {src:"https://www.w3schools.com/html/mov_bbb.mp4",user:"vyro_fun",cap:"Funny bunny 🐰"}
+];
+
+var feed=document.getElementById("feed");
+var obs=new IntersectionObserver(function(list){
+  list.forEach(function(e){
+    var v=e.target.querySelector("video");
+    if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}
+  });
+},{threshold:0.7});
+
+function addReel(r,top){
+  var d=document.createElement("div");
+  d.className="reel";
+  var v=document.createElement("video");
+  v.src=r.src;v.loop=true;v.muted=true;v.playsInline=true;
+  v.onclick=function(){v.muted=!v.muted;};
+  var info=document.createElement("div");
+  info.className="info";
+  info.innerHTML="<b></b><p></p>";
+  info.querySelector("b").textContent="@"+r.user;
+  info.querySelector("p").textContent=r.cap;
+  var act=document.createElement("div");
+  act.className="actions";
+  var likes=0;
+  var lb=document.createElement("button");lb.textContent="🤍";
+  var lc=document.createElement("span");lc.textContent="0";
+  lb.onclick=function(){
+    if(lb.textContent==="🤍"){lb.textContent="❤️";likes++;}
+    else{lb.textContent="🤍";likes--;}
+    lc.textContent=likes;
+  };
+  act.appendChild(lb);act.appendChild(lc);
+  d.appendChild(v);d.appendChild(info);d.appendChild(act);
+  if(top){feed.insertBefore(d,feed.firstChild);}else{feed.appendChild(d);}
+  obs.observe(d);
+}
+
+reels.forEach(function(r){addReel(r,false);});
+
+document.getElementById("pick").onchange=function(){
+  var f=this.files[0];
+  if(!f)return;
+  addReel({
+    src:URL.createObjectURL(f),
+    user:localStorage.getItem("vyroName")||"me",
+    cap:"My new reel"
+  },true);
+  feed.scrollTop=0;
+};
+</script>
+</body>
+</html>
