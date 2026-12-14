@@ -1,159 +1,139 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VYRO AI - Sign Up</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background: #0b0b14;
-    color: white;
-    font-family: Arial, sans-serif;
-    display: grid;
-    place-items: center;
-    min-height: 100vh;
-    padding: 20px;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#100d20;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
 }
-
-.card {
-    background: #171727;
-    border: 1px solid #34344c;
-    border-radius: 18px;
-    padding: 28px;
-    width: 100%;
-    max-width: 390px;
+.card{
+  width:100%;
+  max-width:390px;
+  background:#1c1730;
+  padding:28px;
+  border-radius:20px;
 }
-
-.logo {
-    color: #a78bfa;
-    font-size: 27px;
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 25px;
+h1{color:#a78bfa;text-align:center}
+p{text-align:center;color:#bbb}
+input{
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  border:1px solid #51436f;
+  border-radius:9px;
+  background:#100d20;
+  color:white;
+  font-size:15px;
 }
-
-h2 { text-align: center; }
-
-.subtitle {
-    color: #aaaabe;
-    text-align: center;
-    font-size: 13px;
-    margin-bottom: 25px;
+button{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:0;
+  border-radius:9px;
+  background:#8b5cf6;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
 }
-
-label {
-    display: block;
-    margin: 14px 0 7px;
-    font-size: 13px;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    background: #0b0b14;
-    border: 1px solid #34344c;
-    border-radius: 9px;
-    color: white;
-    outline: none;
-}
-
-input:focus {
-    border-color: #a78bfa;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    background: #7046dc;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    margin-top: 22px;
-    font-weight: bold;
-}
-
-.note {
-    font-size: 12px;
-    color: #aaaabe;
-    line-height: 1.5;
-    margin-top: 18px;
-}
-
-.links {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 13px;
-}
-
-a { color: #b9a1ff; }
+a{color:#b99cff}
+#message{text-align:center;overflow-wrap:anywhere}
 </style>
 </head>
-
 <body>
 
 <div class="card">
+  <h1>VYRO AI</h1>
+  <p>Create your account</p>
 
-    <div class="logo">VYRO AI</div>
+  <form id="signupForm">
+    <input id="username" type="text"
+      placeholder="Username" maxlength="20"
+      required>
 
-    <h2>Create Account</h2>
+    <input id="email" type="email"
+      placeholder="Email address" required>
 
-    <p class="subtitle">
-        Join the world of creativity.
-    </p>
+    <input id="password" type="password"
+      placeholder="Password (at least 6 characters)"
+      minlength="6" required>
 
-    <form id="signupForm">
+    <button type="submit">Create Account</button>
+  </form>
 
-        <label>Username</label>
-        <input type="text" id="username"
-        placeholder="Choose a username" required>
+  <p id="message" aria-live="polite"></p>
 
-        <label>Email</label>
-        <input type="email" id="email"
-        placeholder="Enter email" required>
-
-        <label>Password</label>
-        <input type="password" id="password"
-        placeholder="Demo password only" required>
-
-        <button type="submit">Create Account</button>
-
-    </form>
-
-    <p class="note">
-        Design demonstration only. No account is created
-        and no information is sent or stored. Do not enter
-        a real password or personal email.
-    </p>
-
-    <div class="links">
-        Already have an account?
-        <a href="login.html">Login</a>
-        <br><br>
-        <a href="index.html">Back to Home</a>
-    </div>
-
+  <p>Already registered?
+    <a href="login.html">Login</a>
+  </p>
 </div>
 
-<script>
-document.getElementById("signupForm")
-.addEventListener("submit", function(event) {
-    event.preventDefault();
+<script type="module">
+import { auth, db } from "./firebase.js";
 
-    const username =
-        document.getElementById("username").value.trim();
+import {
+  createUserWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-    if (username.length < 3) {
-        alert("Username must contain at least 3 characters.");
-        return;
-    }
+import {
+  doc, setDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-    alert("Signup design tested! Real account creation will be added later.");
+const form = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const button = form.querySelector("button");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    message.textContent = "Username must be 3-20 letters, numbers or underscores.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Creating account...";
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await updateProfile(result.user, {
+      displayName: username
+    });
+
+    await setDoc(doc(db, "users", result.user.uid), {
+      username: username,
+      email: email,
+      createdAt: serverTimestamp()
+    });
+
+    message.textContent = "Account created successfully!";
+    form.reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
 });
 </script>
 
