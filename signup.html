@@ -1,143 +1,56 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VYRO AI - Sign Up</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#100d20;
-  color:white;
-  font-family:Arial,sans-serif;
-  padding:20px;
-}
-.card{
-  width:100%;
-  max-width:390px;
-  background:#1c1730;
-  padding:28px;
-  border-radius:20px;
-}
+*{-webkit-tap-highlight-color:transparent;outline:none;box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0b0b14;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{background:#1a1a2e;width:100%;max-width:380px;padding:28px;border-radius:20px;color:#fff}
 h1{color:#a78bfa;text-align:center}
-p{text-align:center;color:#bbb}
-input{
-  width:100%;
-  padding:14px;
-  margin:9px 0;
-  border:1px solid #51436f;
-  border-radius:9px;
-  background:#100d20;
-  color:white;
-  font-size:15px;
-}
-button{
-  width:100%;
-  padding:14px;
-  margin-top:15px;
-  border:0;
-  border-radius:9px;
-  background:#8b5cf6;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-}
-a{color:#b99cff}
-#message{text-align:center;overflow-wrap:anywhere}
+p{text-align:center;color:#aaa;margin:8px 0 20px}
+input{width:100%;padding:14px;margin-bottom:14px;border-radius:12px;border:1px solid #33335a;background:#0b0b14;color:#fff;font-size:1rem}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#7c3aed;color:#fff;font-size:1rem}
+a{color:#a78bfa}
+#msg{color:#fca5a5}
 </style>
 </head>
 <body>
-
-<div class="card">
+<div class="box">
   <h1>VYRO AI</h1>
   <p>Create your account</p>
-
-  <form id="signupForm">
-    <input id="username" type="text"
-      placeholder="Username" maxlength="20"
-      required>
-
-    <input id="email" type="email"
-      placeholder="Email address" required>
-
-    <input id="password" type="password"
-      placeholder="Password (at least 6 characters)"
-      minlength="6" required>
-
-    <button type="submit">Create Account</button>
-  </form>
-
-  <p id="message" aria-live="polite"></p>
-
-  <p>Already registered?
-    <a href="login.html">Login</a>
-  </p>
+  <input id="user" placeholder="Username">
+  <input id="email" type="email" placeholder="Email">
+  <input id="pass" type="password" placeholder="Password (6+ characters)">
+  <button id="btn">Sign Up</button>
+  <p id="msg"></p>
+  <p>Have an account? <a href="login.html">Login</a></p>
 </div>
 
 <script type="module">
 import { auth, db } from "./firebase.js";
+import { createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-import {
-  createUserWithEmailAndPassword,
-  updateProfile
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+const msg = document.getElementById("msg");
 
-import {
-  doc, setDoc, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
-const form = document.getElementById("signupForm");
-const message = document.getElementById("message");
-const button = form.querySelector("button");
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const username = document.getElementById("username").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-    message.textContent = "Username must be 3-20 letters, numbers or underscores.";
-    return;
-  }
-
-  button.disabled = true;
-  message.textContent = "Creating account...";
-
+document.getElementById("btn").onclick = async () => {
+  const u = document.getElementById("user").value.trim();
+  const e = document.getElementById("email").value.trim();
+  const p = document.getElementById("pass").value;
+  if (!u || !e || p.length < 6) { msg.textContent = "Fill all fields (password 6+ characters)."; return; }
   try {
-    const result = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
-
-    await updateProfile(result.user, {
-      displayName: username
-    });
-
-    await setDoc(doc(db, "users", result.user.uid), {
-      username: username,
-      email: email,
-      createdAt: serverTimestamp()
-    });
-
-    message.textContent = "Account created successfully!";
-    form.reset();
-
-  } catch (error) {
-    message.textContent = error.message;
-  } finally {
-    button.disabled = false;
+    msg.textContent = "Creating account...";
+    const cred = await createUserWithEmailAndPassword(auth, e, p);
+    await updateProfile(cred.user, { displayName: u });
+    await setDoc(doc(db, "users", cred.user.uid), { username: u, email: e });
+    localStorage.setItem("vyroName", u);
+    location.href = "index.html";
+  } catch (err) {
+    msg.textContent = err.message;
   }
-});
+};
 </script>
-
 </body>
 </html>
-
-    
