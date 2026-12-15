@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRO AI | Social World</title>
+<style>
+*{-webkit-tap-highlight-color:transparent;outline:none;box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;color:#fff;background:linear-gradient(160deg,#4f7df0 0%,#2a3f9e 40%,#0b1238 100%) fixed;overflow-x:hidden;padding-bottom:130px}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;animation:float 9s ease-in-out infinite}
+.o1{width:240px;height:240px;background:#8b5cf6;top:-60px;left:-70px}
+.o2{width:260px;height:260px;background:#22d3ee;top:40%;right:-100px;animation-delay:-3s}
+.o3{width:220px;height:220px;background:#ec4899;bottom:-60px;left:20%;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.wrap{position:relative;z-index:1;max-width:560px;margin:auto;padding:0 14px}
+.glass{background:rgba(255,255,255,.13);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.28);border-radius:28px;box-shadow:0 12px 32px rgba(5,10,60,.35)}
+header{display:flex;align-items:center;justify-content:space-between;margin:14px 0;padding:12px 16px;animation:rise .6s both}
+.logo{font-size:1.5rem;font-weight:800;letter-spacing:1px}
+.logo span{background:linear-gradient(90deg,#fde68a,#f9a8d4,#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hbtns{display:flex;gap:8px;align-items:center}
+.pill{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-size:.85rem;font-weight:600}
+.round{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
+.hello{margin:18px 4px 8px;animation:rise .6s .1s both}
+.hello h1{font-size:1.7rem}
+.hello h1 b{background:linear-gradient(90deg,#fde68a,#f9a8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hello p{opacity:.8;margin-top:4px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:14px 4px;animation:rise .6s .2s both;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{text-align:center;font-size:.8rem;min-width:70px}
+.ring{position:relative;width:68px;height:68px;border-radius:50%;padding:3px;margin:0 auto 6px}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#93c5fd,#c4b5fd,#f9a8d4,#fde68a,#93c5fd);animation:spin 3s linear infinite;box-shadow:0 0 18px rgba(196,181,253,.8)}
+.ring span{position:relative;display:flex;width:100%;height:100%;border-radius:50%;background:#14205a;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700}
+.feature{display:flex;align-items:center;justify-content:space-between;padding:20px;margin:6px 0 16px;overflow:hidden;position:relative;animation:rise .6s .3s both;background:linear-gradient(135deg,rgba(168,85,247,.55),rgba(59,130,246,.45))}
+.feature h3{font-size:1.3rem}
+.feature p{opacity:.85;font-size:.85rem;margin:6px 0 12px;max-width:190px}
+.white{display:inline-block;background:#fff;color:#1b2a6b;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:22px;border:none;font-size:.9rem}
+.big{font-size:4.2rem;animation:float 4s ease-in-out infinite}
+.tabs{display:flex;padding:5px;margin-bottom:14px;animation:rise .6s .35s both}
+.tabs button{flex:1;padding:11px;border:none;border-radius:22px;background:transparent;color:#fff;font-size:.95rem;font-weight:600}
+.tabs button.on{background:#fff;color:#1b2a6b}
+.create{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:16px;animation:rise .6s .4s both}
+.create .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#ec4899);display:flex;align-items:center;justify-content:center;font-weight:700}
+.create p{flex:1;opacity:.8}
+.post{margin-bottom:18px;padding:12px;animation:rise .6s both}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ph .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:700}
+.ph b{display:block}
+.ph small{opacity:.7}
+.follow{margin-left:auto;background:#fff;color:#1b2a6b;border:none;border-radius:18px;padding:8px 14px;font-weight:700;font-size:.8rem}
+.art{height:230px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#0ea5e9,#6366f1,#d946ef)}
+.art::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.25);filter:blur(30px);top:-30px;right:-20px}
+.txt{padding:12px 4px 4px;line-height:1.5}
+.acts{display:flex;gap:10px;margin-top:10px}
+.acts button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:20px;padding:9px 14px;font-size:.9rem}
+.acts button:active{transform:scale(.92)}
+.acts button.liked{background:#fff;color:#e11d48}
+.empty{text-align:center;opacity:.8;margin:10px 0 20px;font-size:.85rem}
+nav{position:fixed;left:14px;right:14px;bottom:14px;z-index:10;display:flex;align-items:center;justify-content:space-around;padding:8px;border-radius:38px;background:rgba(255,255,255,.18);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(5,10,50,.5);max-width:540px;margin:auto}
+nav a{color:#fff;text-decoration:none;font-size:.7rem;text-align:center;padding:8px 12px;border-radius:26px;min-width:54px}
+nav a i{display:block;font-style:normal;font-size:1.25rem;margin-bottom:2px}
+nav a.on{background:#fff;color:#1b2a6b}
+nav a.plus{width:56px;height:56px;min-width:56px;padding:0;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;font-size:2rem;margin-top:-26px;animation:pulse 2s infinite}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<div class="wrap">
+  <header class="glass">
+    <div class="logo">🚀 VYRO <span>AI</span></div>
+    <div class="hbtns" id="hbtns">
+      <a class="pill" href="login.html">Login</a>
+      <a class="pill" href="signup.html">Sign Up</a>
+      <a class="pill round" href="ai.html">✨</a>
+    </div>
+  </header>
+
+  <div class="hello">
+    <h1>Welcome to <b>VYRO AI</b></h1>
+    <p id="sub">Your world. Your creativity.</p>
+  </div>
+
+  <div class="stories">
+    <div class="story"><div class="ring"><span>＋</span></div>Your story</div>
+    <div class="story"><div class="ring"><span>A</span></div>Alex</div>
+    <div class="story"><div class="ring"><span>S</span></div>Sarah</div>
+    <div class="story"><div class="ring"><span>J</span></div>John</div>
+    <div class="story"><div class="ring"><span>M</span></div>Mike</div>
+    <div class="story"><div class="ring"><span>L</span></div>Lina</div>
+  </div>
+
+  <div class="feature glass">
+    <div>
+      <h3>Featured Creator</h3>
+      <p>Watch amazing reels from creators, anytime you want.</p>
+      <a class="white" href="reels.html">Watch Now</a>
+    </div>
+    <div class="big">🎬</div>
+  </div>
+
+  <div class="tabs glass">
+    <button class="on" onclick="tab(this)">For you</button>
+    <button onclick="tab(this)">Following</button>
+  </div>
+
+  <div class="create glass" onclick="location.href='create.html'">
+    <div class="av" id="myav">V</div>
+    <p>What's happening today?</p>
+    <a class="white" href="create.html">＋ Post</a>
+  </div>
+
+  <div id="feed">
+    <div class="post glass">
+      <div class="ph"><div class="av">V</div><div><b>VYRO Creator</b><small>Today · Sample post</small></div><button class="follow" onclick="fol(this)">Follow</button></div>
+      <div class="art">🌌</div>
+      <div class="txt">Welcome to VYRO AI. Create posts, share reels, chat and use AI in one place. ✨</div>
+      <div class="acts"><button onclick="lk(this)" data-n="216">🤍 216</button><button onclick="location.href='messages.html'">💬 108</button><button onclick="location.href='ai.html'">✨ AI</button></div>
+    </div>
+  </div>
+  <p class="empty" id="note"></p>
+</div>
+
+<nav>
+  <a class="on" href="index.html"><i>🏠</i>Home</a>
+  <a href="reels.html"><i>🎬</i>Reels</a>
+  <a class="plus" href="create.html">＋</a>
+  <a href="messages.html"><i>💬</i>Chat</a>
+  <a href="profile.html"><i>👤</i>Profile</a>
+</nav>
+
+<script>
+function tab(b){document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}
+function fol(b){b.textContent=b.textContent==="Follow"?"Following":"Follow"}
+function lk(b){
+  var n=parseInt(b.getAttribute("data-n"));
+  var on=b.classList.toggle("liked");
+  b.textContent=(on?"❤️ ":"🤍 ")+(on?n+1:n);
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyCRGRdB036_SYbEyTWx3CyskHibvuaxTNg",
+  authDomain: "yyro-ai.firebaseapp.com",
+  projectId: "yyro-ai",
+  storageBucket: "yyro-ai.firebasestorage.app",
+  messagingSenderId: "146659246601",
+  appId: "1:146659246601:web:318b47fbd0e9cf3ca6eed8"
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+const arts = ["🌌","🌸","🔥","🎨","🌊","🦋"];
+const note = document.getElementById("note");
+let started = false;
+
+onAuthStateChanged(auth, (u) => {
+  if (!u) { note.textContent = "Log in to see posts from everyone."; return; }
+  const name = u.displayName || u.email.split("@")[0];
+  document.getElementById("sub").textContent = "Hi " + name + " 👋";
+  document.getElementById("myav").textContent = name.charAt(0).toUpperCase();
+  document.getElementById("hbtns").innerHTML = '<a class="pill" href="profile.html">@' + name.replace(/[<>&"]/g,"") + '</a><a class="pill round" href="ai.html">✨</a>';
+  if (started) return;
+  started = true;
+  const q = query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(20));
+  onSnapshot(q, (snap) => {
+    document.querySelectorAll(".live").forEach(e => e.remove());
+    const feed = document.getElementById("feed");
+    let i = 0;
+    snap.forEach((d) => {
+      const p = d.data();
+      const div = document.createElement("div");
+      div.className = "post glass live";
+      const head = document.createElement("div");
+      head.className = "ph";
+      const av = document.createElement("div");
+      av.className = "av";
+      av.textContent = (p.user || "?").charAt(0).toUpperCase();
+      const box = document.createElement("div");
+      const b = document.createElement("b");
+      b.textContent = "@" + p.user;
+      const s = document.createElement("small");
+      s.textContent = "Shared post";
+      box.append(b, s);
+      head.append(av, box);
+      const art = document.createElement("div");
+      art.className = "art";
+      art.textContent = arts[i % arts.length];
+      const t = document.createElement("div");
+      t.className = "txt";
+      t.textContent = p.text;
+      div.append(head, art, t);
+      feed.insertBefore(div, feed.children[i]);
+      i++;
+    });
+    note.textContent = i ? "" : "No shared posts yet. Be the first! ＋";
+  }, () => { note.textContent = ""; });
+});
+</script>
+</body>
+</html>
