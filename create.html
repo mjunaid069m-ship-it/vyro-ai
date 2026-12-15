@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRO AI - Posts</title>
+<style>
+*{-webkit-tap-highlight-color:transparent;outline:none;box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0b0b14;color:#fff;padding:20px;padding-bottom:90px}
+h2{color:#a78bfa;margin-bottom:14px}
+textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #33335a;background:#1a1a2e;color:#fff;font-size:1rem;margin-bottom:10px}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#7c3aed;color:#fff;font-size:1rem}
+#msg{color:#fca5a5;margin:8px 0}
+.post{background:#1a1a2e;border-radius:16px;padding:14px;margin-top:14px}
+.post b{color:#a78bfa}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;justify-content:space-around;padding:16px 0}
+nav a{color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<h2>Create Post</h2>
+<textarea id="text" rows="3" placeholder="What's happening today?"></textarea>
+<button id="btn">Post</button>
+<p id="msg"></p>
+<div id="feed"></div>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="reels.html">Reels</a>
+  <a href="messages.html">Messages</a>
+  <a href="profile.html">Profile</a>
+</nav>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyCRGRdB036_SYbEyTWx3CyskHibvuaxTNg",
+  authDomain: "yyro-ai.firebaseapp.com",
+  projectId: "yyro-ai",
+  storageBucket: "yyro-ai.firebasestorage.app",
+  messagingSenderId: "146659246601",
+  appId: "1:146659246601:web:318b47fbd0e9cf3ca6eed8"
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+const msg = document.getElementById("msg");
+let me = null;
+
+onAuthStateChanged(auth, (u) => {
+  if (!u) { location.href = "login.html"; return; }
+  me = u;
+});
+
+document.getElementById("btn").onclick = async () => {
+  const t = document.getElementById("text").value.trim();
+  if (!t || !me) return;
+  try {
+    await addDoc(collection(db, "posts"), {
+      text: t,
+      user: me.displayName || me.email.split("@")[0],
+      createdAt: serverTimestamp()
+    });
+    document.getElementById("text").value = "";
+    msg.textContent = "";
+  } catch (e) { msg.textContent = e.message; }
+};
+
+const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+onSnapshot(q, (snap) => {
+  const feed = document.getElementById("feed");
+  feed.innerHTML = "";
+  snap.forEach((d) => {
+    const p = d.data();
+    const div = document.createElement("div");
+    div.className = "post";
+    const b = document.createElement("b");
+    b.textContent = "@" + p.user;
+    const para = document.createElement("p");
+    para.textContent = p.text;
+    div.append(b, para);
+    feed.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
