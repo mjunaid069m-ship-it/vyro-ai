@@ -1,191 +1,119 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VYRO AI - Profile</title>
-
 <style>
-  *{-webkit-tap-highlight-color:transparent;outline:none}
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #100d1b;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 18px;
-  background: #1c1530;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-.container {
-  max-width: 650px;
-  margin: auto;
-  padding: 20px;
-}
-
-.profile-top {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.avatar {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#8b5cf6,#ec4899);
-  display: grid;
-  place-items: center;
-  font-size: 35px;
-  font-weight: bold;
-}
-
-.username {
-  font-size: 23px;
-  font-weight: bold;
-}
-
-.stats {
-  display: flex;
-  justify-content: space-around;
-  text-align: center;
-  margin: 28px 0;
-}
-
-.stats strong {
-  display: block;
-  font-size: 21px;
-}
-
-.bio {
-  line-height: 1.6;
-  color: #d1c8e6;
-}
-
-button {
-  background: #8b5cf6;
-  border: none;
-  color: white;
-  padding: 12px 20px;
-  border-radius: 9px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.edit {
-  width: 100%;
-  margin-top: 15px;
-}
-
-h3 {
-  margin-top: 30px;
-}
-
-.posts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
-}
-
-.post {
-  aspect-ratio: 1;
-  background: linear-gradient(135deg,#31205a,#9b4de0);
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-}
-
-nav {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  background: #1c1530;
-  display: flex;
-  justify-content: space-around;
-  padding: 15px 5px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-}
+*{-webkit-tap-highlight-color:transparent;outline:none;box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{color:#fff;min-height:100vh;background:linear-gradient(160deg,#4f7df0 0%,#2a3f9e 40%,#0b1238 100%) fixed;overflow-x:hidden;padding-bottom:130px}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;animation:float 9s ease-in-out infinite}
+.o1{width:220px;height:220px;background:#ec4899;top:-50px;left:-60px}
+.o2{width:240px;height:240px;background:#22d3ee;top:50%;right:-90px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.wrap{position:relative;z-index:1;max-width:560px;margin:auto;padding:14px}
+.glass{background:rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.28);border-radius:28px;box-shadow:0 12px 32px rgba(5,10,60,.35)}
+.top{padding:24px 18px;text-align:center;animation:rise .6s both}
+.ring{position:relative;width:112px;height:112px;border-radius:50%;padding:4px;margin:0 auto 12px}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#93c5fd,#c4b5fd,#f9a8d4,#fde68a,#93c5fd);animation:spin 3s linear infinite;box-shadow:0 0 22px rgba(196,181,253,.8)}
+.avatar{position:relative;width:100%;height:100%;border-radius:50%;background:#14205a;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:800}
+.username{font-size:1.4rem;font-weight:800}
+.sub{opacity:.8;margin:4px 0 16px}
+.stats{display:flex;justify-content:space-around;padding:14px;margin-top:14px;animation:rise .6s .1s both}
+.stats div{text-align:center;font-size:.85rem;opacity:.9}
+.stats strong{display:block;font-size:1.3rem}
+.btns{display:flex;gap:10px;margin-top:6px}
+.btn{flex:1;padding:13px;border:none;border-radius:22px;font-size:1rem;font-weight:700;background:#fff;color:#1b2a6b}
+.btn.alt{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.35)}
+#editBox{display:none;gap:8px;margin-top:12px}
+#editBox input{flex:1;padding:12px;border-radius:18px;border:none;font-size:1rem}
+#editBox button{padding:0 18px;border:none;border-radius:18px;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-weight:700}
+h3{margin:22px 4px 12px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.post{aspect-ratio:1;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:linear-gradient(135deg,rgba(139,92,246,.7),rgba(59,130,246,.6));border:1px solid rgba(255,255,255,.25)}
+nav{position:fixed;left:14px;right:14px;bottom:14px;z-index:10;display:flex;align-items:center;justify-content:space-around;padding:8px;border-radius:38px;background:rgba(255,255,255,.18);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(5,10,50,.5);max-width:540px;margin:auto}
+nav a{color:#fff;text-decoration:none;font-size:.7rem;text-align:center;padding:8px 12px;border-radius:26px;min-width:54px}
+nav a i{display:block;font-style:normal;font-size:1.25rem;margin-bottom:2px}
+nav a.on{background:#fff;color:#1b2a6b}
 </style>
 </head>
-
 <body>
+<div class="orb o1"></div><div class="orb o2"></div>
 
-<header>VYRO AI</header>
-
-<div class="container">
-
-  <div class="profile-top">
-    <div class="avatar">V</div>
-    <div>
-      <div class="username">@vyro_user</div>
-      <p>Creator on VYRO AI</p>
+<div class="wrap">
+  <div class="top glass">
+    <div class="ring"><div class="avatar" id="av">V</div></div>
+    <div class="username" id="name">@vyro_user</div>
+    <div class="sub">Creator on VYRO AI</div>
+    <div class="btns">
+      <button class="btn" onclick="toggleEdit()">Edit Profile</button>
+      <button class="btn alt" id="out">Logout</button>
+    </div>
+    <div id="editBox">
+      <input id="newName" placeholder="New username">
+      <button onclick="saveName()">Save</button>
     </div>
   </div>
 
-  <div class="stats">
-    <div><strong>12</strong>Posts</div>
+  <div class="stats glass">
+    <div><strong>6</strong>Posts</div>
     <div><strong>250</strong>Followers</div>
     <div><strong>180</strong>Following</div>
   </div>
 
-  <div class="bio">
-    Welcome to my VYRO AI profile! 🚀
-    <br>
-    Create. Connect. Discover.
-  </div>
-  <button class="edit" onclick="editProfile()">Edit Profile</button>
   <h3>My Posts</h3>
   <div class="posts">
-    <div class="post">📸</div>
-    <div class="post">🎬</div>
-    <div class="post">🌍</div>
-    <div class="post">✨</div>
-    <div class="post">🚀</div>
-    <div class="post">🎨</div>
+    <div class="post">📸</div><div class="post">🎬</div><div class="post">🌍</div>
+    <div class="post">✨</div><div class="post">🚀</div><div class="post">🎨</div>
   </div>
-
 </div>
 
 <nav>
-  <a href="index.html">Home</a>
-  <a href="reels.html">Reels</a>
-  <a href="profile.html">Profile</a>
+  <a href="index.html"><i>🏠</i>Home</a>
+  <a href="reels.html"><i>🎬</i>Reels</a>
+  <a href="messages.html"><i>💬</i>Chat</a>
+  <a href="ai.html"><i>🤖</i>AI</a>
+  <a class="on" href="profile.html"><i>👤</i>Profile</a>
 </nav>
 
 <script>
-function editProfile(){
-  if(document.getElementById("editBox")) return;
-  var box=document.createElement("div");
-  box.id="editBox";
-  box.style.cssText="margin:12px 0;display:flex;gap:8px;";
-  box.innerHTML='<input id="newName" placeholder="New username" style="flex:1;padding:12px;border-radius:10px;border:none;font-size:1rem;"><button id="saveName" style="padding:12px 18px;border:none;border-radius:10px;background:#22c55e;color:white;font-size:1rem;">Save</button>';
-  var btn=document.querySelector(".edit");
-  btn.parentNode.insertBefore(box,btn.nextSibling);
-  document.getElementById("saveName").onclick=function(){
-    var n=document.getElementById("newName").value.trim();
-    if(n){
-      document.querySelector(".username").textContent="@"+n;
-      localStorage.setItem("vyroName",n);
-    }
-    box.remove();
-  };
+function paint(n){
+  document.getElementById("name").textContent="@"+n;
+  document.getElementById("av").textContent=n.charAt(0).toUpperCase();
+}
+function toggleEdit(){
+  var e=document.getElementById("editBox");
+  e.style.display=e.style.display==="flex"?"none":"flex";
+}
+function saveName(){
+  var n=document.getElementById("newName").value.trim();
+  if(n){localStorage.setItem("vyroName",n);paint(n);}
+  document.getElementById("editBox").style.display="none";
 }
 var s=localStorage.getItem("vyroName");
-if(s){document.querySelector(".username").textContent="@"+s;}
+if(s)paint(s);
 </script>
 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+const app = initializeApp({
+  apiKey: "AIzaSyCRGRdB036_SYbEyTWx3CyskHibvuaxTNg",
+  authDomain: "yyro-ai.firebaseapp.com",
+  projectId: "yyro-ai",
+  storageBucket: "yyro-ai.firebasestorage.app",
+  messagingSenderId: "146659246601",
+  appId: "1:146659246601:web:318b47fbd0e9cf3ca6eed8"
+});
+const auth = getAuth(app);
+onAuthStateChanged(auth, (u) => {
+  if (!u) { document.getElementById("out").textContent = "Login"; document.getElementById("out").onclick = () => location.href = "login.html"; return; }
+  const n = u.displayName || u.email.split("@")[0];
+  if (!localStorage.getItem("vyroName")) { document.getElementById("name").textContent = "@" + n; document.getElementById("av").textContent = n.charAt(0).toUpperCase(); }
+  document.getElementById("out").onclick = async () => { await signOut(auth); location.href = "login.html"; };
+});
+</script>
 </body>
 </html>

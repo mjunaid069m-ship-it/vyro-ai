@@ -6,32 +6,39 @@
 <title>VYRO AI - Reels</title>
 <style>
 *{-webkit-tap-highlight-color:transparent;outline:none;box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-html,body{height:100%;background:#000;color:#fff}
-#feed{height:100vh;height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;padding-bottom:60px}
-.reel{position:relative;height:calc(100vh - 60px);height:calc(100dvh - 60px);scroll-snap-align:start;background:#000}
-.reel video{width:100%;height:100%;object-fit:contain;background:#000}
-.info{position:absolute;bottom:20px;left:14px;right:80px;text-shadow:0 0 6px #000}
-.actions{position:absolute;right:12px;bottom:60px;display:flex;flex-direction:column;gap:14px;align-items:center}
-.actions button{background:rgba(0,0,0,.45);border:none;border-radius:50%;width:52px;height:52px;font-size:1.6rem;color:#fff}
-.actions span{font-size:.85rem;margin-top:-8px}
-.add{position:fixed;top:12px;right:12px;z-index:5;background:#7c3aed;color:#fff;border:none;border-radius:20px;padding:10px 16px;font-size:1rem}
-nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#1a1a2e;display:flex;justify-content:space-around;align-items:center;z-index:5}
-nav a{color:#fff;text-decoration:none;font-size:.9rem}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+#feed{height:100vh;height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory}
+.reel{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;background:#000}
+.reel video{width:100%;height:100%;object-fit:cover;background:#000}
+.shade{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(5,10,50,.85));pointer-events:none}
+.info{position:absolute;bottom:120px;left:16px;right:90px;text-shadow:0 0 8px #000}
+.info b{font-size:1.05rem}
+.info p{margin-top:4px;opacity:.9}
+.actions{position:absolute;right:12px;bottom:130px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.actions button{width:54px;height:54px;border-radius:50%;font-size:1.5rem;color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35)}
+.actions button:active{transform:scale(.88)}
+.actions span{font-size:.8rem;margin-top:-10px}
+.add{position:fixed;top:14px;right:14px;z-index:5;color:#fff;border-radius:22px;padding:11px 18px;font-size:.95rem;font-weight:700;background:rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.4)}
+.title{position:fixed;top:14px;left:16px;z-index:5;font-size:1.3rem;font-weight:800;text-shadow:0 0 8px #000}
+nav{position:fixed;left:14px;right:14px;bottom:14px;z-index:10;display:flex;align-items:center;justify-content:space-around;padding:8px;border-radius:38px;background:rgba(255,255,255,.18);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(5,10,50,.5);max-width:540px;margin:auto}
+nav a{color:#fff;text-decoration:none;font-size:.7rem;text-align:center;padding:8px 12px;border-radius:26px;min-width:54px}
+nav a i{display:block;font-style:normal;font-size:1.25rem;margin-bottom:2px}
+nav a.on{background:#fff;color:#1b2a6b}
 </style>
 </head>
 <body>
-
+<div class="title">🎬 Reels</div>
 <button class="add" onclick="document.getElementById('pick').click()">＋ Add video</button>
 <input id="pick" type="file" accept="video/*" style="display:none">
 
 <div id="feed"></div>
 
 <nav>
-  <a href="index.html">Home</a>
-  <a href="reels.html">Reels</a>
-  <a href="messages.html">Messages</a>
-  <a href="ai.html">AI</a>
-  <a href="profile.html">Profile</a>
+  <a href="index.html"><i>🏠</i>Home</a>
+  <a class="on" href="reels.html"><i>🎬</i>Reels</a>
+  <a href="messages.html"><i>💬</i>Chat</a>
+  <a href="ai.html"><i>🤖</i>AI</a>
+  <a href="profile.html"><i>👤</i>Profile</a>
 </nav>
 
 <script>
@@ -39,7 +46,6 @@ var reels=[
   {src:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",user:"vyro_creator",cap:"Flower bloom 🌸"},
   {src:"https://www.w3schools.com/html/mov_bbb.mp4",user:"vyro_fun",cap:"Funny bunny 🐰"}
 ];
-
 var feed=document.getElementById("feed");
 var obs=new IntersectionObserver(function(list){
   list.forEach(function(e){
@@ -54,6 +60,7 @@ function addReel(r,top){
   var v=document.createElement("video");
   v.src=r.src;v.loop=true;v.muted=true;v.playsInline=true;
   v.onclick=function(){v.muted=!v.muted;};
+  var sh=document.createElement("div");sh.className="shade";
   var info=document.createElement("div");
   info.className="info";
   info.innerHTML="<b></b><p></p>";
@@ -69,8 +76,15 @@ function addReel(r,top){
     else{lb.textContent="🤍";likes--;}
     lc.textContent=likes;
   };
-  act.appendChild(lb);act.appendChild(lc);
-  d.appendChild(v);d.appendChild(info);d.appendChild(act);
+  var cb=document.createElement("button");cb.textContent="💬";
+  cb.onclick=function(){location.href="messages.html";};
+  var sb=document.createElement("button");sb.textContent="↗️";
+  sb.onclick=function(){
+    if(navigator.share){navigator.share({title:"VYRO AI",url:location.href}).catch(function(){});}
+    else{alert("Copy the link from the address bar to share.");}
+  };
+  act.appendChild(lb);act.appendChild(lc);act.appendChild(cb);act.appendChild(sb);
+  d.appendChild(v);d.appendChild(sh);d.appendChild(info);d.appendChild(act);
   if(top){feed.insertBefore(d,feed.firstChild);}else{feed.appendChild(d);}
   obs.observe(d);
 }
