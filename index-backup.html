@@ -144,7 +144,7 @@ function lk(b){
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, collection, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, updateDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyCRGRdB036_SYbEyTWx3CyskHibvuaxTNg",
@@ -195,7 +195,19 @@ onAuthStateChanged(auth, (u) => {
       const t = document.createElement("div");
       t.className = "txt";
       t.textContent = p.text;
-      div.append(head, art, t);
+            const likes = p.likes || [];
+      const mine = auth.currentUser && likes.includes(auth.currentUser.uid);
+      const lb = document.createElement("button");
+      lb.className = "likebtn" + (mine ? " liked" : "");
+      lb.textContent = (mine ? "❤️ " : "🤍 ") + likes.length;
+      lb.onclick = async () => {
+        const ref = doc(db, "posts", d.id);
+        await updateDoc(ref, { likes: mine ? arrayRemove(auth.currentUser.uid) : arrayUnion(auth.currentUser.uid) });
+      };
+      const acts = document.createElement("div");
+      acts.className = "acts";
+      acts.appendChild(lb);
+      div.append(head, art, t, acts);
       feed.insertBefore(div, feed.children[i]);
       i++;
     });

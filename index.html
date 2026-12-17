@@ -33,7 +33,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:14px
 .ring{position:relative;width:68px;height:68px;border-radius:50%;padding:3px;margin:0 auto 6px}
 .ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#93c5fd,#c4b5fd,#f9a8d4,#fde68a,#93c5fd);animation:spin 3s linear infinite;box-shadow:0 0 18px rgba(196,181,253,.8)}
 .ring span{position:relative;display:flex;width:100%;height:100%;border-radius:50%;background:#14205a;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700}
-.feature{display:flex;align-items:center;justify-content:space-between;padding:20px;margin:6px 0 16px;overflow:hidden;position:relative;animation:rise .6s .3s both;background:linear-gradient(135deg,rgba(168,85,247,.55),rgba(59,130,246,.45))}
+.feature{display:flex;align-items:center;justify-content:space-between;padding:20px;margin:6px 0 16px;overflow:hidden;animation:rise .6s .3s both;background:linear-gradient(135deg,rgba(168,85,247,.55),rgba(59,130,246,.45))}
 .feature h3{font-size:1.3rem}
 .feature p{opacity:.85;font-size:.85rem;margin:6px 0 12px;max-width:190px}
 .white{display:inline-block;background:#fff;color:#1b2a6b;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:22px;border:none;font-size:.9rem}
@@ -51,13 +51,25 @@ header{display:flex;align-items:center;justify-content:space-between;margin:14px
 .ph small{opacity:.7}
 .follow{margin-left:auto;background:#fff;color:#1b2a6b;border:none;border-radius:18px;padding:8px 14px;font-weight:700;font-size:.8rem}
 .art{height:230px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#0ea5e9,#6366f1,#d946ef)}
-.art::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.25);filter:blur(30px);top:-30px;right:-20px}
-.txt{padding:12px 4px 4px;line-height:1.5}
+.txt{padding:12px 4px 4px;line-height:1.5;word-wrap:break-word}
 .acts{display:flex;gap:10px;margin-top:10px}
-.acts button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:20px;padding:9px 14px;font-size:.9rem}
-.acts button:active{transform:scale(.92)}
-.acts button.liked{background:#fff;color:#e11d48}
+.acts button,.likebtn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:20px;padding:9px 16px;font-size:.95rem}
+.acts button:active,.likebtn:active{transform:scale(.92)}
+.acts button.liked,.likebtn.liked{background:#fff;color:#e11d48}
 .empty{text-align:center;opacity:.8;margin:10px 0 20px;font-size:.85rem}
+.sheet{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,20,.55);align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sbox{width:100%;max-width:560px;height:68vh;display:flex;flex-direction:column;border-radius:28px 28px 0 0;background:rgba(22,34,100,.97);border:1px solid rgba(255,255,255,.28);animation:rise .3s both}
+.shead{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.2);font-size:1.05rem}
+.shead button{background:none;border:none;color:#fff;font-size:1.4rem}
+#clist{flex:1;overflow-y:auto;padding:12px 16px}
+.cm{display:flex;gap:10px;margin-bottom:14px}
+.cm .av{width:34px;height:34px;min-width:34px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.cm b{font-size:.85rem;opacity:.85}
+.cm p{margin-top:2px;line-height:1.4;word-wrap:break-word}
+.sbar{display:flex;gap:8px;padding:10px 12px 18px;border-top:1px solid rgba(255,255,255,.2)}
+.sbar input{flex:1;padding:12px 16px;border-radius:22px;border:none;font-size:1rem}
+.sbar button{padding:0 20px;border:none;border-radius:22px;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-weight:700}
 nav{position:fixed;left:14px;right:14px;bottom:14px;z-index:10;display:flex;align-items:center;justify-content:space-around;padding:8px;border-radius:38px;background:rgba(255,255,255,.18);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(5,10,50,.5);max-width:540px;margin:auto}
 nav a{color:#fff;text-decoration:none;font-size:.7rem;text-align:center;padding:8px 12px;border-radius:26px;min-width:54px}
 nav a i{display:block;font-style:normal;font-size:1.25rem;margin-bottom:2px}
@@ -117,10 +129,21 @@ nav a.plus{width:56px;height:56px;min-width:56px;padding:0;border-radius:50%;bac
       <div class="ph"><div class="av">V</div><div><b>VYRO Creator</b><small>Today · Sample post</small></div><button class="follow" onclick="fol(this)">Follow</button></div>
       <div class="art">🌌</div>
       <div class="txt">Welcome to VYRO AI. Create posts, share reels, chat and use AI in one place. ✨</div>
-      <div class="acts"><button onclick="lk(this)" data-n="216">🤍 216</button><button onclick="location.href='messages.html'">💬 108</button><button onclick="location.href='ai.html'">✨ AI</button></div>
+      <div class="acts"><button onclick="location.href='ai.html'">✨ Ask AI</button></div>
     </div>
   </div>
   <p class="empty" id="note"></p>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="sbox">
+    <div class="shead"><b>💬 Comments</b><button id="sclose">✕</button></div>
+    <div id="clist"></div>
+    <div class="sbar">
+      <input id="cin" placeholder="Add a comment...">
+      <button id="csend">Send</button>
+    </div>
+  </div>
 </div>
 
 <nav>
@@ -134,17 +157,12 @@ nav a.plus{width:56px;height:56px;min-width:56px;padding:0;border-radius:50%;bac
 <script>
 function tab(b){document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}
 function fol(b){b.textContent=b.textContent==="Follow"?"Following":"Follow"}
-function lk(b){
-  var n=parseInt(b.getAttribute("data-n"));
-  var on=b.classList.toggle("liked");
-  b.textContent=(on?"❤️ ":"🤍 ")+(on?n+1:n);
-}
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, collection, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, updateDoc, arrayUnion, arrayRemove, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyCRGRdB036_SYbEyTWx3CyskHibvuaxTNg",
@@ -158,9 +176,69 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const arts = ["🌌","🌸","🔥","🎨","🌊","🦋"];
 const note = document.getElementById("note");
+const sheet = document.getElementById("sheet");
+const clist = document.getElementById("clist");
 let started = false;
+let me = null;
+let curPost = null;
+let stopC = null;
+
+function openComments(postId) {
+  curPost = postId;
+  sheet.classList.add("open");
+  clist.textContent = "Loading...";
+  if (stopC) stopC();
+  const q = query(collection(db, "posts", postId, "comments"), orderBy("createdAt", "asc"), limit(100));
+  stopC = onSnapshot(q, (snap) => {
+    clist.innerHTML = "";
+    if (snap.empty) { clist.textContent = "No comments yet. Be the first! 💬"; return; }
+    snap.forEach((c) => {
+      const m = c.data();
+      const row = document.createElement("div");
+      row.className = "cm";
+      const av = document.createElement("div");
+      av.className = "av";
+      av.textContent = (m.user || "?").charAt(0).toUpperCase();
+      const box = document.createElement("div");
+      const b = document.createElement("b");
+      b.textContent = "@" + m.user;
+      const p = document.createElement("p");
+      p.textContent = m.text;
+      box.append(b, p);
+      row.append(av, box);
+      clist.appendChild(row);
+    });
+    clist.scrollTop = clist.scrollHeight;
+  }, (e) => { clist.textContent = "Error: " + e.message; });
+}
+
+function closeComments() {
+  sheet.classList.remove("open");
+  if (stopC) { stopC(); stopC = null; }
+  curPost = null;
+}
+document.getElementById("sclose").onclick = closeComments;
+sheet.onclick = (e) => { if (e.target === sheet) closeComments(); };
+
+async function sendComment() {
+  const inp = document.getElementById("cin");
+  const t = inp.value.trim();
+  if (!t || !curPost || !me) return;
+  inp.value = "";
+  try {
+    await addDoc(collection(db, "posts", curPost, "comments"), {
+      text: t.slice(0, 300),
+      uid: me.uid,
+      user: me.displayName || me.email.split("@")[0],
+      createdAt: serverTimestamp()
+    });
+  } catch (e) { alert(e.message); }
+}
+document.getElementById("csend").onclick = sendComment;
+document.getElementById("cin").addEventListener("keydown", (e) => { if (e.key === "Enter") sendComment(); });
 
 onAuthStateChanged(auth, (u) => {
+  me = u;
   if (!u) { note.textContent = "Log in to see posts from everyone."; return; }
   const name = u.displayName || u.email.split("@")[0];
   document.getElementById("sub").textContent = "Hi " + name + " 👋";
@@ -177,6 +255,7 @@ onAuthStateChanged(auth, (u) => {
       const p = d.data();
       const div = document.createElement("div");
       div.className = "post glass live";
+
       const head = document.createElement("div");
       head.className = "ph";
       const av = document.createElement("div");
@@ -189,20 +268,45 @@ onAuthStateChanged(auth, (u) => {
       s.textContent = "Shared post";
       box.append(b, s);
       head.append(av, box);
+
       const art = document.createElement("div");
       art.className = "art";
-            if (p.img && p.img.indexOf("data:image/") === 0) {
+      if (p.img && p.img.indexOf("data:image/") === 0) {
         const im = document.createElement("img");
         im.src = p.img;
         im.style.cssText = "width:100%;height:100%;object-fit:cover";
         art.appendChild(im);
       } else {
         art.textContent = arts[i % arts.length];
-            }
+      }
+
       const t = document.createElement("div");
       t.className = "txt";
-      t.textContent = p.text;
-      div.append(head, art, t);
+      t.textContent = p.text || "";
+
+      const likes = p.likes || [];
+      const mine = likes.includes(u.uid);
+      const lb = document.createElement("button");
+      lb.className = "likebtn" + (mine ? " liked" : "");
+      lb.textContent = (mine ? "❤️ " : "🤍 ") + likes.length;
+      lb.onclick = async () => {
+        try {
+          await updateDoc(doc(db, "posts", d.id), {
+            likes: mine ? arrayRemove(u.uid) : arrayUnion(u.uid)
+          });
+        } catch (e) { alert(e.message); }
+      };
+
+      const cb = document.createElement("button");
+      cb.className = "likebtn";
+      cb.textContent = "💬 Comment";
+      cb.onclick = () => openComments(d.id);
+
+      const acts = document.createElement("div");
+      acts.className = "acts";
+      acts.append(lb, cb);
+
+      div.append(head, art, t, acts);
       feed.insertBefore(div, feed.children[i]);
       i++;
     });
