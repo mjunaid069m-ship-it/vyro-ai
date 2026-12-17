@@ -3,40 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYRO AI - Assistant</title>
+<title>Skyloop - Assistant</title>
 <style>
 *{-webkit-tap-highlight-color:transparent;outline:none;box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{color:#fff;height:100vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#4f7df0 0%,#2a3f9e 40%,#0b1238 100%) fixed;overflow:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;animation:float 9s ease-in-out infinite}
+.o1{width:220px;height:220px;background:#8b5cf6;top:-50px;left:-60px}
+.o2{width:240px;height:240px;background:#ec4899;bottom:80px;right:-90px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .glass{background:rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.28)}
-header{margin:12px;padding:14px 18px;border-radius:26px;font-weight:800;font-size:1.2rem}
-#chat{flex:1;overflow-y:auto;padding:10px 14px 190px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:82%;padding:11px 15px;border-radius:20px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}
-.me{background:#fff;color:#1b2a6b;align-self:flex-end}
-.ai{align-self:flex-start;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
-.chips{position:fixed;bottom:150px;left:0;right:0;display:flex;gap:8px;padding:0 14px;overflow-x:auto}
-.chips button{white-space:nowrap;padding:9px 15px;border-radius:20px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff}
-#bar{position:fixed;bottom:84px;left:14px;right:14px;display:flex;gap:8px;padding:8px;border-radius:30px}
-#bar input{flex:1;padding:12px 16px;border-radius:22px;border:none;font-size:1rem}
-#bar button{padding:0 20px;border:none;border-radius:22px;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-weight:700}
-nav{position:fixed;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-around;padding:8px;border-radius:38px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
-nav a{color:#fff;text-decoration:none;font-size:.7rem;text-align:center;padding:8px 12px;border-radius:26px}
-nav a i{display:block;font-style:normal;font-size:1.25rem}
+header{position:relative;z-index:1;margin:12px;padding:14px 18px;border-radius:26px;font-weight:800;font-size:1.2rem}
+#chat{position:relative;z-index:1;flex:1;overflow-y:auto;padding:10px 14px 190px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:11px 15px;border-radius:20px;line-height:1.4;animation:rise .3s both;white-space:pre-wrap;word-wrap:break-word}
+.me{background:#fff;color:#1b2a6b;align-self:flex-end;border-bottom-right-radius:6px}
+.ai{align-self:flex-start;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-bottom-left-radius:6px}
+.chips{position:fixed;bottom:150px;left:0;right:0;z-index:2;display:flex;gap:8px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.chips button{white-space:nowrap;padding:9px 15px;border-radius:20px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.9rem}
+#bar{position:fixed;bottom:84px;left:14px;right:14px;z-index:2;display:flex;gap:8px;padding:8px;border-radius:30px}
+#bar input{flex:1;padding:12px 16px;border-radius:22px;border:none;font-size:1rem;background:rgba(255,255,255,.9)}
+#bar button{padding:0 20px;border:none;border-radius:22px;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:1rem;font-weight:700}
+nav{position:fixed;left:14px;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;justify-content:space-around;padding:8px;border-radius:38px;background:rgba(255,255,255,.18);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(5,10,50,.5)}
+nav a{color:#fff;text-decoration:none;font-size:.7rem;text-align:center;padding:8px 12px;border-radius:26px;min-width:54px}
+nav a i{display:block;font-style:normal;font-size:1.25rem;margin-bottom:2px}
 nav a.on{background:#fff;color:#1b2a6b}
 </style>
 </head>
 <body>
-<header class="glass">🤖 VYRO AI Assistant</header>
+<div class="orb o1"></div><div class="orb o2"></div>
+<header class="glass">🤖 Skyloop Assistant</header>
 <div id="chat"></div>
+
 <div class="chips">
   <button onclick="ask('Write a short catchy caption for my photo')">✍️ Caption</button>
   <button onclick="ask('Give me 10 trending hashtags for a social media post')">#️⃣ Hashtags</button>
   <button onclick="ask('Give me a creative reel idea')">🎬 Reel idea</button>
   <button onclick="ask('Tell me a funny joke')">😂 Joke</button>
 </div>
+
 <div id="bar" class="glass">
   <input id="text" placeholder="Ask me anything...">
   <button onclick="ask()">Send</button>
 </div>
+
 <nav>
   <a href="index.html"><i>🏠</i>Home</a>
   <a href="reels.html"><i>🎬</i>Reels</a>
@@ -44,21 +53,36 @@ nav a.on{background:#fff;color:#1b2a6b}
   <a class="on" href="ai.html"><i>🤖</i>AI</a>
   <a href="profile.html"><i>👤</i>Profile</a>
 </nav>
+
 <script>
 var SERVER="https://vyro-ai-chat.mjunaid069m.workers.dev";
 var chat=document.getElementById("chat");
 var busy=false;
-function add(t,c){var d=document.createElement("div");d.className="msg "+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+
+function add(t,cls){
+  var d=document.createElement("div");
+  d.className="msg "+cls;
+  d.textContent=t;
+  chat.appendChild(d);
+  chat.scrollTop=chat.scrollHeight;
+  return d;
+}
+
 async function ask(q){
   if(busy)return;
   var i=document.getElementById("text");
   var t=q||i.value.trim();
   if(!t)return;
-  add(t,"me");i.value="";
+  add(t,"me");
+  i.value="";
   busy=true;
   var wait=add("Thinking... 🤔","ai");
   try{
-    var r=await fetch(SERVER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:t})});
+    var r=await fetch(SERVER,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({q:t})
+    });
     var data=await r.json();
     wait.textContent=data.a||"No answer. Try again.";
   }catch(e){
@@ -67,8 +91,11 @@ async function ask(q){
   busy=false;
   chat.scrollTop=chat.scrollHeight;
 }
-document.getElementById("text").addEventListener("keydown",function(e){if(e.key==="Enter")ask();});
-add("Hi! I'm your VYRO AI 🤖 Ask me anything: captions, ideas, homework, jokes.","ai");
+
+document.getElementById("text").addEventListener("keydown",function(e){
+  if(e.key==="Enter")ask();
+});
+add("Hi! I'm Skyloop AI 🤖 Ask me anything: captions, ideas, homework, jokes.","ai");
 </script>
 </body>
 </html>
