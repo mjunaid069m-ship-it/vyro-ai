@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYRO AI | Social World</title>
+<title>Skyloop | Social Looping</title>
 <style>
 *{-webkit-tap-highlight-color:transparent;outline:none;box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
 body{min-height:100vh;color:#fff;background:linear-gradient(160deg,#4f7df0 0%,#2a3f9e 40%,#0b1238 100%) fixed;overflow-x:hidden;padding-bottom:130px}
@@ -24,9 +24,9 @@ header{display:flex;align-items:center;justify-content:space-between;margin:14px
 .pill{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-size:.85rem;font-weight:600}
 .round{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
 .hello{margin:18px 4px 8px;animation:rise .6s .1s both}
-.hello h1{font-size:1.7rem}
+.hello h1{font-size:1.8rem}
 .hello h1 b{background:linear-gradient(90deg,#fde68a,#f9a8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hello p{opacity:.8;margin-top:4px}
+.hello p{opacity:.85;margin-top:4px}
 .stories{display:flex;gap:14px;overflow-x:auto;padding:14px 4px;animation:rise .6s .2s both;scrollbar-width:none}
 .stories::-webkit-scrollbar{display:none}
 .story{text-align:center;font-size:.8rem;min-width:70px}
@@ -82,7 +82,7 @@ nav a.plus{width:56px;height:56px;min-width:56px;padding:0;border-radius:50%;bac
 
 <div class="wrap">
   <header class="glass">
-    <div class="logo">🚀 VYRO <span>AI</span></div>
+    <div class="logo">🚀 Sky<span>loop</span></div>
     <div class="hbtns" id="hbtns">
       <a class="pill" href="login.html">Login</a>
       <a class="pill" href="signup.html">Sign Up</a>
@@ -91,8 +91,8 @@ nav a.plus{width:56px;height:56px;min-width:56px;padding:0;border-radius:50%;bac
   </header>
 
   <div class="hello">
-    <h1>Welcome to <b>VYRO AI</b></h1>
-    <p id="sub">Your world. Your creativity.</p>
+    <h1>Welcome to <b>Skyloop</b></h1>
+    <p id="sub">Social looping, your world on repeat 🔁</p>
   </div>
 
   <div class="stories">
@@ -119,16 +119,16 @@ nav a.plus{width:56px;height:56px;min-width:56px;padding:0;border-radius:50%;bac
   </div>
 
   <div class="create glass" onclick="location.href='create.html'">
-    <div class="av" id="myav">V</div>
+    <div class="av" id="myav">S</div>
     <p>What's happening today?</p>
     <a class="white" href="create.html">＋ Post</a>
   </div>
 
   <div id="feed">
     <div class="post glass">
-      <div class="ph"><div class="av">V</div><div><b>VYRO Creator</b><small>Today · Sample post</small></div><button class="follow" onclick="fol(this)">Follow</button></div>
+      <div class="ph"><div class="av">S</div><div><b>Skyloop Team</b><small>Today · Sample post</small></div><button class="follow" onclick="fol(this)">Follow</button></div>
       <div class="art">🌌</div>
-      <div class="txt">Welcome to VYRO AI. Create posts, share reels, chat and use AI in one place. ✨</div>
+      <div class="txt">Welcome to Skyloop. Create posts, share reels, chat and use AI in one place. ✨</div>
       <div class="acts"><button onclick="location.href='ai.html'">✨ Ask AI</button></div>
     </div>
   </div>
@@ -241,7 +241,7 @@ onAuthStateChanged(auth, (u) => {
   me = u;
   if (!u) { note.textContent = "Log in to see posts from everyone."; return; }
   const name = u.displayName || u.email.split("@")[0];
-  document.getElementById("sub").textContent = "Hi " + name + " 👋";
+  document.getElementById("sub").textContent = "Hi " + name + " 👋 Social looping, your world on repeat 🔁";
   document.getElementById("myav").textContent = name.charAt(0).toUpperCase();
   document.getElementById("hbtns").innerHTML = '<a class="pill" href="profile.html">@' + name.replace(/[<>&"]/g,"") + '</a><a class="pill round" href="ai.html">✨</a>';
   if (started) return;
