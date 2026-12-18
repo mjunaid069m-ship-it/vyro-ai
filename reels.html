@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYRO AI - Reels</title>
+<title>Skyloop - Reels</title>
 <style>
 *{-webkit-tap-highlight-color:transparent;outline:none;box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 html,body{height:100%;background:#000;color:#fff;overflow:hidden}
@@ -27,7 +27,7 @@ nav a.on{background:#fff;color:#1b2a6b}
 </style>
 </head>
 <body>
-<div class="title">🎬 Reels</div>
+<div class="title">🎬 Skyloop Reels</div>
 <button class="add" onclick="document.getElementById('pick').click()">＋ Add video</button>
 <input id="pick" type="file" accept="video/*" style="display:none">
 
@@ -43,8 +43,8 @@ nav a.on{background:#fff;color:#1b2a6b}
 
 <script>
 var reels=[
-  {src:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",user:"vyro_creator",cap:"Flower bloom 🌸"},
-  {src:"https://www.w3schools.com/html/mov_bbb.mp4",user:"vyro_fun",cap:"Funny bunny 🐰"}
+  {src:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",user:"skyloop_creator",cap:"Flower bloom 🌸"},
+  {src:"https://www.w3schools.com/html/mov_bbb.mp4",user:"skyloop_fun",cap:"Funny bunny 🐰"}
 ];
 var feed=document.getElementById("feed");
 var obs=new IntersectionObserver(function(list){
@@ -80,7 +80,7 @@ function addReel(r,top){
   cb.onclick=function(){location.href="messages.html";};
   var sb=document.createElement("button");sb.textContent="↗️";
   sb.onclick=function(){
-    if(navigator.share){navigator.share({title:"VYRO AI",url:location.href}).catch(function(){});}
+    if(navigator.share){navigator.share({title:"Skyloop",url:location.href}).catch(function(){});}
     else{alert("Copy the link from the address bar to share.");}
   };
   act.appendChild(lb);act.appendChild(lc);act.appendChild(cb);act.appendChild(sb);

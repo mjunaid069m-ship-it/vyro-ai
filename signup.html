@@ -3,29 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYRO AI - Sign Up</title>
+<title>Skyloop - Sign Up</title>
 <style>
 *{-webkit-tap-highlight-color:transparent;outline:none;box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0b0b14;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.box{background:#1a1a2e;width:100%;max-width:380px;padding:28px;border-radius:20px;color:#fff}
-h1{color:#a78bfa;text-align:center}
-p{text-align:center;color:#aaa;margin:8px 0 20px}
-input{width:100%;padding:14px;margin-bottom:14px;border-radius:12px;border:1px solid #33335a;background:#0b0b14;color:#fff;font-size:1rem}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:#7c3aed;color:#fff;font-size:1rem}
-a{color:#a78bfa}
-#msg{color:#fca5a5}
+body{color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#4f7df0 0%,#2a3f9e 40%,#0b1238 100%) fixed;overflow:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;animation:float 9s ease-in-out infinite}
+.o1{width:240px;height:240px;background:#22d3ee;top:-60px;right:-70px}
+.o2{width:240px;height:240px;background:#8b5cf6;bottom:-60px;left:-70px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+.box{position:relative;z-index:1;width:100%;max-width:380px;padding:28px;border-radius:28px;background:rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.28);box-shadow:0 12px 32px rgba(5,10,60,.35)}
+h1{text-align:center;font-size:1.9rem}
+h1 span{background:linear-gradient(90deg,#fde68a,#f9a8d4,#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tag{text-align:center;opacity:.85;margin:6px 0 20px}
+input{width:100%;padding:14px 16px;margin-bottom:14px;border-radius:20px;border:none;font-size:1rem;background:rgba(255,255,255,.92)}
+button{width:100%;padding:14px;border:none;border-radius:22px;background:#fff;color:#1b2a6b;font-size:1rem;font-weight:700}
+#msg{text-align:center;color:#fde68a;margin:12px 0 0;min-height:20px;font-size:.9rem}
+.foot{text-align:center;margin-top:14px;font-size:.9rem}
+a{color:#fde68a}
 </style>
 </head>
 <body>
+<div class="orb o1"></div><div class="orb o2"></div>
 <div class="box">
-  <h1>VYRO AI</h1>
-  <p>Create your account</p>
+  <h1>Sky<span>loop</span></h1>
+  <p class="tag">Create your account 🔁</p>
   <input id="user" placeholder="Username">
   <input id="email" type="email" placeholder="Email">
-  <input id="pass" type="text" placeholder="Password (6+ characters)">
+  <input id="pass" type="password" placeholder="Password (6+ characters)">
   <button id="btn">Sign Up</button>
   <p id="msg"></p>
-  <p>Have an account? <a href="login.html">Login</a></p>
+  <p class="foot">Have an account? <a href="login.html">Login</a></p>
 </div>
 
 <script type="module">
@@ -53,10 +60,10 @@ document.getElementById("btn").onclick = async () => {
     const cred = await createUserWithEmailAndPassword(auth, e, p);
     await updateProfile(cred.user, { displayName: u });
     localStorage.setItem("vyroName", u);
-    msg.textContent = "Account created! Go to Login.";
-    setTimeout(() => location.href = "login.html", 1200);
+    msg.textContent = "Account created! 🎉";
+    setTimeout(() => location.href = "index.html", 1000);
   } catch (err) {
-    msg.textContent = err.message;
+    msg.textContent = err.code === "auth/email-already-in-use" ? "This email already has an account. Try Login." : err.message;
   }
 };
 </script>
